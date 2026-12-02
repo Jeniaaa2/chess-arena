@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
-<title>Шахматы NNUE Gen #136</title><style>
+<title>Шахматы NNUE Gen #139</title><style>
 body{margin:0;background:#0b1120;color:#f8fafc;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:8px;touch-action:none}
 h2{margin:4px 0;font-size:16px;color:#38bdf8}
 .bar{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap;justify-content:center}
@@ -9,14 +9,14 @@ button,select{background:#1e293b;color:#fff;border:1px solid #475569;border-radi
 .cap{font-size:13px;min-height:18px;color:#cbd5e1;margin:2px 0}
 table.b{border-collapse:collapse;border:3px solid #38bdf8;background:#1e293b}
 table.b td{width:44px;height:44px;text-align:center;vertical-align:middle;font-size:32px;cursor:pointer;padding:0;user-select:none}
-td.l{background:#e2e8f0;color:#0f172a}td.d{background:#64748b;color:#0f172a}
+td.l{background:#f1f5f9}td.d{background:#64748b}td.wp{color:#ffffff;text-shadow:0 1px 2px #000,0 0 3px #0f172a}td.bp{color:#090d16;text-shadow:0 0 2px #fff,0 0 4px #f8fafc}
 td.sel{background:#facc15!important}td.last{box-shadow:inset 0 0 0 3px #f59e0b}
 td.hint{box-shadow:inset 0 0 0 4px #0ea5e9;background:#bae6fd!important}
 .promo{display:none;gap:8px;margin:6px 0;background:#1e293b;padding:6px 12px;border-radius:8px;border:1px solid #38bdf8}
 .st{margin-top:8px;background:#1e293b;padding:8px 12px;border-radius:10px;font-size:14px;text-align:center;min-width:340px}
 .th{font-size:11px;color:#38bdf8;margin-top:3px}
 </style></head><body>
-<h2>♟️ Шахматы NNUE-PVS [01.12.2026] (Gen #136 • 5220 XP)</h2>
+<h2>♟️ Шахматы NNUE-PVS [01.12.2026] (Gen #139 • 5340 XP)</h2>
 <div class="bar">
 <select id="lv"><option value="3">Клубный (гл. 3)</option><option value="4">Мастер 2200+ (гл. 4)</option><option value="5">Гроссмейстер MAX (гл. 5)</option>
         <option value="7" selected>Сверхразум ULTRA (гл. 7)</option></select>
@@ -26,7 +26,7 @@ td.hint{box-shadow:inset 0 0 0 4px #0ea5e9;background:#bae6fd!important}
 <div class="cap" id="capB"></div>
 <div class="promo" id="promo">В фигуру: <button onclick="pickPromo('Q')">♕</button><button onclick="pickPromo('R')">♖</button><button onclick="pickPromo('B')">♗</button><button onclick="pickPromo('N')">♘</button></div>
 <table class="b" id="b"></table><div class="cap" id="capW"></div>
-<div class="st"><div id="st">Ваш ход (Белые)</div><div class="th" id="th">Elo ИИ: 2292 • Партий: 156 • Дебют + Тактика + Эндшпиль</div></div>
+<div class="st"><div id="st">Ваш ход (Белые)</div><div class="th" id="th">Elo ИИ: 2304 • Партий: 156 • Дебют + Тактика + Эндшпиль</div></div>
 <script>
 const P={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 let V={p:100,n:316,b:349,r:500,q:920,k:20000},ep=null;
@@ -79,7 +79,7 @@ function init(){
 let rows=['rnbqkbnr','pppppppp','........','........','........','........','PPPPPPPP','RNBQKBNR'];
 B=rows.map(r=>r.split('').map(c=>c=='.'?'':c));
 T='w';S=null;M=[];H=[];LM=null;pendPromo=null;ep=null;CR={K:1,Q:1,k:1,q:1};TT.clear();HIST_U=[];
-document.getElementById('promo').style.display='none';document.getElementById('st').innerText='Ваш ход (Белые)';draw();
+document.getElementById('promo').style.display='none';document.getElementById('st').innerText=uSide()==='w'?'Ваш ход (Белые)':'Ваш ход (Чёрные)';draw();
 }
 const isW=p=>p&&p===p.toUpperCase(),isB=p=>p&&p===p.toLowerCase();
 function addSlide(b,s,r,c,dr,dc,m){
@@ -179,15 +179,17 @@ if(mx){for(let i=0;i<ms.length;i++){let m=ms[i],nb=mv(b,m),ncr=nextCR(cr,b,m),v=
 else{for(let i=0;i<ms.length;i++){let m=ms[i],nb=mv(b,m),ncr=nextCR(cr,b,m),v=(i==0)?ab(nb,d-1,a,bt,1,ncr):ab(nb,d-1,bt-1,bt,1,ncr);if(i>0&&v>a&&v<bt)v=ab(nb,d-1,a,bt,1,ncr);if(v<bestV)bestV=v;if(v<bt)bt=v;if(bt<=a)break;}}
 if(TT.size<30000)TT.set(key,{d,v:bestV,f:bestV<=origA?2:(bestV>=bt?1:0)});return bestV;
 }
+function uSide(){return document.getElementById('sd')?.value||'w';}
+function aiSide(){return uSide()==='w'?'b':'w';}
 function ai(){
-let maxD=+document.getElementById('lv').value,ms=orderMoves(B,lm(B,'b',CR));
-if(!ms.length){document.getElementById('st').innerText=chk(B,'b')?'🏆 ВЫ ПОБЕДИЛИ! Мат ИИ!':'🤝 Ничья (Пат)';return;}
+let maxD=+document.getElementById('lv').value,ms=orderMoves(B,lm(B,aiSide(),CR));
+if(!ms.length){document.getElementById('st').innerText=chk(B,aiSide())?'🏆 ВЫ ПОБЕДИЛИ! Мат ИИ!':'🤝 Ничья (Пат)';return;}
 let keyU=HIST_U.join(' '),bOpts=BOOK[keyU];
 if(bOpts&&bOpts.length){
 let pick=bOpts[Math.floor(Math.random()*bOpts.length)],bmBook=uciToM(pick,ms);
 if(bmBook){
 CR=nextCR(CR,B,bmBook);B=mv(B,bmBook);LM=bmBook;HIST_U.push(mToUci(bmBook));T='w';
-document.getElementById('st').innerText='Ваш ход (Белые)';
+document.getElementById('st').innerText=uSide()==='w'?'Ваш ход (Белые)':'Ваш ход (Чёрные)';
 document.getElementById('th').innerText='📖 Дебютная книга: '+pick+' (0 мс)';draw();return;
 }}
 N=0;let t0=performance.now(),bm=ms[0],bv=-1e9;
@@ -196,25 +198,25 @@ let curBest=bm,curVal=-1e9;
 for(let m of ms){let v=ab(mv(B,m),curD-1,-1e9,1e9,0,nextCR(CR,B,m));if(v>curVal){curVal=v;curBest=m;}}
 bm=curBest;bv=curVal;ms=[bm,...ms.filter(x=>x!==bm)];if(performance.now()-t0>1500)break;
 }
-CR=nextCR(CR,B,bm);B=mv(B,bm);LM=bm;HIST_U.push(mToUci(bm));T='w';let pmw=lm(B,'w',CR);
-document.getElementById('st').innerText=!pmw.length?(chk(B,'w')?'💀 ИИ поставил вам мат!':'🤝 Ничья'):(chk(B,'w')?'⚠️ ШАХ! Ваш ход':'Ваш ход (Белые)');
+CR=nextCR(CR,B,bm);B=mv(B,bm);LM=bm;HIST_U.push(mToUci(bm));T=uSide();let pmw=lm(B,uSide(),CR);
+document.getElementById('st').innerText=!pmw.length?(chk(B,'w')?'💀 ИИ поставил вам мат!':'🤝 Ничья'):(chk(B,'w')?'⚠️ ШАХ! Ваш ход':(uSide()==='w'?'Ваш ход (Белые)':'Ваш ход (Чёрные)'));
 document.getElementById('th').innerText=`Позиций: ${N} • ${Math.round(performance.now()-t0)} мс • Оценка: ${(bv/100).toFixed(2)}`;draw();
 }
-function execPlayerMove(f,pr){H.push({b:B.map(x=>x.slice()),cr:{...CR}});CR=nextCR(CR,B,f);B=mv(B,f,pr);LM=f;HIST_U.push(mToUci(f));S=null;M=[];T='b';document.getElementById('st').innerText='🤔 ИИ считает (NNUE+PVS)...';draw();setTimeout(ai,30);}
+function execPlayerMove(f,pr){H.push({b:B.map(x=>x.slice()),cr:{...CR}});CR=nextCR(CR,B,f);B=mv(B,f,pr);LM=f;HIST_U.push(mToUci(f));S=null;M=[];T=aiSide();document.getElementById('st').innerText='🤔 ИИ считает (NNUE+PVS)...';draw();setTimeout(ai,30);}
 function pickPromo(pc){document.getElementById('promo').style.display='none';if(pendPromo){let m=pendPromo;pendPromo=null;execPlayerMove(m,pc);}}
 function tap(r,c){
-if(T!='w'||pendPromo)return;let f=M.find(m=>m.tr==r&&m.tc==c);
-if(f){if(B[f.fr][f.fc]=='P'&&f.tr==0){pendPromo=f;document.getElementById('promo').style.display='flex';return;}execPlayerMove(f,'Q');return;}
-if(isW(B[r][c])){S={r,c};M=lm(B,'w',CR).filter(m=>m.fr==r&&m.fc==c);}else{S=null;M=[];}draw();
+if(T!=uSide()||pendPromo)return;let f=M.find(m=>m.tr==r&&m.tc==c);
+if(f){if((B[f.fr][f.fc]=='P'&&f.tr==0)||(B[f.fr][f.fc]=='p'&&f.tr==7)){pendPromo=f;document.getElementById('promo').style.display='flex';return;}execPlayerMove(f,uSide()==='w'?'Q':'q');return;}
+let own=(uSide()==='w')?isW(B[r][c]):(B[r][c]&&!isW(B[r][c]));if(own){S={r,c};M=lm(B,uSide(),CR).filter(m=>m.fr==r&&m.fc==c);}else{S=null;M=[];}draw();
 }
-function undo(){if(H.length&&T=='w'){let st=H.pop();B=st.b;CR=st.cr;HIST_U.splice(-2);S=null;M=[];LM=null;draw();}}
+function undo(){if(H.length&&T==uSide()){let st=H.pop();B=st.b;CR=st.cr;HIST_U.splice(-2);S=null;M=[];LM=null;draw();}}
 function draw(){
 const e=document.getElementById('b');e.innerHTML='';let fl=(document.getElementById('sd')?.value=='b');
 for(let ri=0;ri<8;ri++){let r=fl?7-ri:ri,tr=document.createElement('tr');
 for(let ci=0;ci<8;ci++){let c=fl?7-ci:ci,td=document.createElement('td');td.className=(r+c)%2?'d':'l';
 if(S&&S.r==r&&S.c==c)td.classList.add('sel');if(LM&&((LM.fr==r&&LM.fc==c)||(LM.tr==r&&LM.tc==c)))td.classList.add('last');
-if(M.some(m=>m.tr==r&&m.tc==c))td.classList.add('hint');td.innerText=P[B[r][c]]||'';td.onpointerdown=()=>tap(r,c);
+if(M.some(m=>m.tr==r&&m.tc==c))td.classList.add('hint');let pc=B[r][c];if(pc)td.classList.add(pc===pc.toUpperCase()?'wp':'bp');td.innerText=P[pc]||'';td.onpointerdown=()=>tap(r,c);
 td.onpointerup=(ev)=>{let el=document.elementFromPoint(ev.clientX,ev.clientY);if(el&&el.dataset.r!==undefined){let tr2=+el.dataset.r,tc2=+el.dataset.c;if(tr2!=r||tc2!=c)tap(tr2,tc2);}};
 td.dataset.r=r;td.dataset.c=c;tr.appendChild(td);}e.appendChild(tr);}
 }
-init();</script></body></html>
+const _origInit=init;init=function(){_origInit();if(uSide()==='b'){T='w';document.getElementById('st').innerText='🤔 ИИ ходит белыми...';draw();setTimeout(ai,80);}};init();</script></body></html>

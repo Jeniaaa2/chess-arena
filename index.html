@@ -84,7 +84,9 @@ function init(){
 let rows=['rnbqkbnr','pppppppp','........','........','........','........','PPPPPPPP','RNBQKBNR'];
 B=rows.map(r=>r.split('').map(c=>c=='.'?'':c));
 T='w';S=null;M=[];H=[];LM=null;pendPromo=null;ep=null;CR={K:1,Q:1,k:1,q:1};TT.clear();HIST_U=[];
-document.getElementById('promo').style.display='none';document.getElementById('st').innerText=uSide()==='w'?'Ваш ход (Белые)':'Ваш ход (Чёрные)';draw();
+document.getElementById('promo').style.display='none';
+if(uSide()==='b'){T='w';document.getElementById('st').innerText='🤔 ИИ ходит белыми...';draw();setTimeout(ai,80);}
+else{T='w';document.getElementById('st').innerText='Ваш ход (Белые)';draw();}
 }
 const isW=p=>p&&p===p.toUpperCase(),isB=p=>p&&p===p.toLowerCase();
 function addSlide(b,s,r,c,dr,dc,m){
@@ -220,8 +222,8 @@ const e=document.getElementById('b');e.innerHTML='';let fl=(document.getElementB
 for(let ri=0;ri<8;ri++){let r=fl?7-ri:ri,tr=document.createElement('tr');
 for(let ci=0;ci<8;ci++){let c=fl?7-ci:ci,td=document.createElement('td');td.className=(r+c)%2?'d':'l';
 if(S&&S.r==r&&S.c==c)td.classList.add('sel');if(LM&&((LM.fr==r&&LM.fc==c)||(LM.tr==r&&LM.tc==c)))td.classList.add('last');
-if(M.some(m=>m.tr==r&&m.tc==c))td.classList.add('hint');let pc=B[r][c];if(pc)td.classList.add(pc===pc.toUpperCase()?'wp':'bp');td.innerText=P[pc]||'';td.onpointerdown=()=>tap(r,c);
+if(M.some(m=>m.tr==r&&m.tc==c))td.classList.add('hint');let pc=B[r][c];if(pc)td.classList.add(pc===pc.toUpperCase()?'wp':'bp');td.innerText=P[pc]||'';td.onpointerdown=(ev)=>{if(td.releasePointerCapture)try{td.releasePointerCapture(ev.pointerId);}catch(e){}tap(r,c);};
 td.onpointerup=(ev)=>{let el=document.elementFromPoint(ev.clientX,ev.clientY);if(el&&el.dataset.r!==undefined){let tr2=+el.dataset.r,tc2=+el.dataset.c;if(tr2!=r||tc2!=c)tap(tr2,tc2);}};
 td.dataset.r=r;td.dataset.c=c;tr.appendChild(td);}e.appendChild(tr);}
 }
-const _origInit=init;init=function(){_origInit();if(uSide()==='b'){T='w';document.getElementById('st').innerText='🤔 ИИ ходит белыми...';draw();setTimeout(ai,80);}};init();</script></body></html>
+init();</script></body></html>

@@ -195,18 +195,18 @@ let keyU=HIST_U.join(' '),bOpts=BOOK[keyU];
 if(bOpts&&bOpts.length){
 let pick=bOpts[Math.floor(Math.random()*bOpts.length)],bmBook=uciToM(pick,ms);
 if(bmBook){
-CR=nextCR(CR,B,bmBook);B=mv(B,bmBook);LM=bmBook;HIST_U.push(mToUci(bmBook));T='w';
+CR=nextCR(CR,B,bmBook);B=mv(B,bmBook);LM=bmBook;HIST_U.push(mToUci(bmBook));T=uSide();
 document.getElementById('st').innerText=uSide()==='w'?'Ваш ход (Белые)':'Ваш ход (Чёрные)';
 document.getElementById('th').innerText='📖 Дебютная книга: '+pick+' (0 мс)';draw();return;
 }}
 N=0;let t0=performance.now(),bm=ms[0],bv=-1e9;
 for(let curD=2;curD<=maxD;curD++){
-let curBest=bm,curVal=-1e9;
-for(let m of ms){let v=ab(mv(B,m),curD-1,-1e9,1e9,0,nextCR(CR,B,m));if(v>curVal){curVal=v;curBest=m;}}
+let isAiB=(aiSide()==='b'),curBest=bm,curVal=isAiB?-1e9:1e9;
+for(let m of ms){let v=ab(mv(B,m),curD-1,-1e9,1e9,isAiB?0:1,nextCR(CR,B,m));if(isAiB?(v>curVal):(v<curVal)){curVal=v;curBest=m;}}
 bm=curBest;bv=curVal;ms=[bm,...ms.filter(x=>x!==bm)];if(performance.now()-t0>1500)break;
 }
 CR=nextCR(CR,B,bm);B=mv(B,bm);LM=bm;HIST_U.push(mToUci(bm));T=uSide();let pmw=lm(B,uSide(),CR);
-document.getElementById('st').innerText=!pmw.length?(chk(B,'w')?'💀 ИИ поставил вам мат!':'🤝 Ничья'):(chk(B,'w')?'⚠️ ШАХ! Ваш ход':(uSide()==='w'?'Ваш ход (Белые)':'Ваш ход (Чёрные)'));
+document.getElementById('st').innerText=!pmw.length?(chk(B,uSide())?'💀 ИИ поставил вам мат!':'🤝 Ничья'):(chk(B,uSide())?'⚠️ ШАХ! Ваш ход':(uSide()==='w'?'Ваш ход (Белые)':'Ваш ход (Чёрные)'));
 document.getElementById('th').innerText=`Позиций: ${N} • ${Math.round(performance.now()-t0)} мс • Оценка: ${(bv/100).toFixed(2)}`;draw();
 }
 function execPlayerMove(f,pr){H.push({b:B.map(x=>x.slice()),cr:{...CR}});CR=nextCR(CR,B,f);B=mv(B,f,pr);LM=f;HIST_U.push(mToUci(f));S=null;M=[];T=aiSide();document.getElementById('st').innerText='🤔 ИИ считает (NNUE+PVS)...';draw();setTimeout(ai,30);}

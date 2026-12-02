@@ -55,7 +55,7 @@ const BOOK={
 'e2e4 e7e6 d2d4':['d7d5'],
 'e2e4 c7c6 d2d4':['d7d5'],
 'd2d4 d7d5 c2c4':['e7e6','c7c6'],
-'d2d4 g8f6 c2c4':['e7e6','g7g6']
+'d2d4 g8f6 c2c4':['e7e6','g7g6'],'e2e4 c7c5 g1f3 d7d6':['d2d4'],'e2e4 e7e5 g1f3 b8c6':['f1b5','f1c4'],'d2d4 d7d5 c2c4 e7e6':['b1c3','g1f3'],'d2d4 g8f6 c2c4 e7e6':['b1c3','g1f3']
 };
 let HIST_U=[];
 function mToUci(m){return String.fromCharCode(97+m.fc)+(8-m.fr)+String.fromCharCode(97+m.tc)+(8-m.tr);}
@@ -184,7 +184,7 @@ if(!ms.length)return chk(b,s)?(mx?-99999-d:99999+d):0;
 let bestV=mx?-1e9:1e9;
 if(mx){for(let i=0;i<ms.length;i++){let m=ms[i],nb=mv(b,m),ncr=nextCR(cr,b,m),v=(i==0)?ab(nb,d-1,a,bt,0,ncr):ab(nb,d-1,a,a+1,0,ncr);if(i>0&&v>a&&v<bt)v=ab(nb,d-1,a,bt,0,ncr);if(v>bestV)bestV=v;if(v>a)a=v;if(bt<=a)break;}}
 else{for(let i=0;i<ms.length;i++){let m=ms[i],nb=mv(b,m),ncr=nextCR(cr,b,m),v=(i==0)?ab(nb,d-1,a,bt,1,ncr):ab(nb,d-1,bt-1,bt,1,ncr);if(i>0&&v>a&&v<bt)v=ab(nb,d-1,a,bt,1,ncr);if(v<bestV)bestV=v;if(v<bt)bt=v;if(bt<=a)break;}}
-if(TT.size<30000)TT.set(key,{d,v:bestV,f:bestV<=origA?2:(bestV>=bt?1:0)});return bestV;
+if(TT.size<150000)TT.set(key,{d,v:bestV,f:bestV<=origA?2:(bestV>=bt?1:0)});return bestV;
 }
 function uSide(){return document.getElementById('sd')?.value||'w';}
 function aiSide(){return uSide()==='w'?'b':'w';}
@@ -203,7 +203,7 @@ N=0;let t0=performance.now(),bm=ms[0],bv=-1e9;
 for(let curD=2;curD<=maxD;curD++){
 let isAiB=(aiSide()==='b'),curBest=bm,curVal=isAiB?-1e9:1e9;
 for(let m of ms){let v=ab(mv(B,m),curD-1,-1e9,1e9,isAiB?0:1,nextCR(CR,B,m));if(isAiB?(v>curVal):(v<curVal)){curVal=v;curBest=m;}}
-bm=curBest;bv=curVal;ms=[bm,...ms.filter(x=>x!==bm)];if(performance.now()-t0>1500)break;
+bm=curBest;bv=curVal;ms=[bm,...ms.filter(x=>x!==bm)];let timeLim=(maxD>=7)?4500:1500;if(performance.now()-t0>timeLim)break;
 }
 CR=nextCR(CR,B,bm);B=mv(B,bm);LM=bm;HIST_U.push(mToUci(bm));T=uSide();let pmw=lm(B,uSide(),CR);
 document.getElementById('st').innerText=!pmw.length?(chk(B,uSide())?'💀 ИИ поставил вам мат!':'🤝 Ничья'):(chk(B,uSide())?'⚠️ ШАХ! Ваш ход':(uSide()==='w'?'Ваш ход (Белые)':'Ваш ход (Чёрные)'));

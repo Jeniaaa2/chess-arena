@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
-<title>Шахматы NNUE Gen #140</title><style>
+<title>Шахматы NNUE Gen #145</title><style>
 body{margin:0;background:#0b1120;color:#f8fafc;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:8px;touch-action:none}
 h2{margin:4px 0;font-size:16px;color:#38bdf8}
 .bar{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap;justify-content:center}
@@ -16,17 +16,17 @@ td.hint{box-shadow:inset 0 0 0 4px #0ea5e9;background:#bae6fd!important}
 .st{margin-top:8px;background:#1e293b;padding:10px 14px;border-radius:10px;font-size:15px;text-align:center;width:min(94vw,496px);box-sizing:border-box}
 .th{font-size:11px;color:#38bdf8;margin-top:3px}
 </style></head><body>
-<h2>♟️ Шахматы NNUE-PVS [01.12.2026] (Gen #140 • 5380 XP)</h2>
+<h2>♟️ Шахматы NNUE-PVS [01.12.2026] (Gen #145 • 5580 XP)</h2>
 <div class="bar">
 <select id="lv"><option value="3">Клубный (гл. 3)</option><option value="4">Мастер 2200+ (гл. 4)</option><option value="5">Гроссмейстер MAX (гл. 5)</option>
-        <option value="7" selected>Сверхразум ULTRA (гл. 7)</option><option value="9">Абсолют GOD-MODE (гл. 9)</option></select>
+        <option value="7" selected>Сверхразум ULTRA (гл. 7)</option><option value="12">Абсолют GOD-MODE (гл. 12 LMR)</option></select>
 <select id="sd" onchange="init()"><option value="w">⚪ Белые</option><option value="b">⚫ Чёрные</option></select>
 <button onclick="init()">🔄 Заново</button><button onclick="undo()">↩️ Назад</button>
 </div>
 <div class="cap" id="capB"></div>
 <div class="promo" id="promo">В фигуру: <button onclick="pickPromo('Q')">♕</button><button onclick="pickPromo('R')">♖</button><button onclick="pickPromo('B')">♗</button><button onclick="pickPromo('N')">♘</button></div>
 <table class="b" id="b"></table><div class="cap" id="capW"></div>
-<div class="st"><div id="st">Ваш ход (Белые)</div><div class="th" id="th">Elo ИИ: 2336 • Партий: 156 • Дебют + Тактика + Эндшпиль</div></div>
+<div class="st"><div id="st">Ваш ход (Белые)</div><div class="th" id="th">Elo ИИ: 2376 • Партий: 156 • Дебют + Тактика + Эндшпиль</div></div>
 <script>
 const P={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 let V={p:100,n:312,b:343,r:500,q:920,k:20000},ep=null;
@@ -182,8 +182,9 @@ if(hit&&hit.d>=d){if(hit.f==0)return hit.v;if(hit.f==1&&hit.v>a)a=hit.v;else if(
 let origA=a,ms=orderMoves(b,lm(b,s,cr));
 if(!ms.length)return chk(b,s)?(mx?-99999-d:99999+d):0;
 let bestV=mx?-1e9:1e9;
-if(mx){for(let i=0;i<ms.length;i++){let m=ms[i],nb=mv(b,m),ncr=nextCR(cr,b,m),v=(i==0)?ab(nb,d-1,a,bt,0,ncr):ab(nb,d-1,a,a+1,0,ncr);if(i>0&&v>a&&v<bt)v=ab(nb,d-1,a,bt,0,ncr);if(v>bestV)bestV=v;if(v>a)a=v;if(bt<=a)break;}}
-else{for(let i=0;i<ms.length;i++){let m=ms[i],nb=mv(b,m),ncr=nextCR(cr,b,m),v=(i==0)?ab(nb,d-1,a,bt,1,ncr):ab(nb,d-1,bt-1,bt,1,ncr);if(i>0&&v>a&&v<bt)v=ab(nb,d-1,a,bt,1,ncr);if(v<bestV)bestV=v;if(v<bt)bt=v;if(bt<=a)break;}}
+let inChk=chk(b,s);
+if(mx){for(let i=0;i<ms.length;i++){let m=ms[i],nb=mv(b,m),ncr=nextCR(cr,b,m),isCap=b[m.tr][m.tc]||m.epc,red=(i>=3&&d>=3&&!inChk&&!isCap)?(i>=8?2:1):0,v=(i==0)?ab(nb,d-1,a,bt,0,ncr):ab(nb,d-1-red,a,a+1,0,ncr);if(i>0&&v>a&&(red>0||v<bt))v=ab(nb,d-1,a,bt,0,ncr);if(v>bestV)bestV=v;if(v>a)a=v;if(bt<=a)break;}}
+else{for(let i=0;i<ms.length;i++){let m=ms[i],nb=mv(b,m),ncr=nextCR(cr,b,m),isCap=b[m.tr][m.tc]||m.epc,red=(i>=3&&d>=3&&!inChk&&!isCap)?(i>=8?2:1):0,v=(i==0)?ab(nb,d-1,a,bt,1,ncr):ab(nb,d-1-red,bt-1,bt,1,ncr);if(i>0&&v<bt&&(red>0||v>a))v=ab(nb,d-1,a,bt,1,ncr);if(v<bestV)bestV=v;if(v<bt)bt=v;if(bt<=a)break;}}
 if(TT.size<150000)TT.set(key,{d,v:bestV,f:bestV<=origA?2:(bestV>=bt?1:0)});return bestV;
 }
 function uSide(){return document.getElementById('sd')?.value||'w';}

@@ -220,11 +220,7 @@ if(T!=uSide()||pendPromo)return;let f=M.find(m=>m.tr==r&&m.tc==c);
 if(f){if((B[f.fr][f.fc]=='P'&&f.tr==0)||(B[f.fr][f.fc]=='p'&&f.tr==7)){pendPromo=f;document.getElementById('promo').style.display='flex';return;}execPlayerMove(f,uSide()==='w'?'Q':'q');return;}
 let own=(uSide()==='w')?isW(B[r][c]):(B[r][c]&&!isW(B[r][c]));if(own){S={r,c};M=lm(B,uSide(),CR).filter(m=>m.fr==r&&m.fc==c);}else{S=null;M=[];}draw();
 }
-function copyPGN(){let out="[Event C-Forge Arena]
-[White "+(uSide()==="w"?"Player":"C-Forge AI")+"]
-[Black "+(uSide()==="b"?"Player":"C-Forge AI")+"]
-
-";for(let i=0;i<HIST_U.length;i+=2)out+=(Math.floor(i/2)+1)+". "+HIST_U[i]+(HIST_U[i+1]?" "+HIST_U[i+1]:"")+" ";if(navigator.clipboard)navigator.clipboard.writeText(out.trim());document.getElementById("st").innerText="📋 Партия скопирована в буфер обмена!";}
+function copyPGN(){let nl=String.fromCharCode(10),hdr=["[Event C-Forge Arena]","[White "+(uSide()==="w"?"Player":"C-Forge AI")+"]","[Black "+(uSide()==="b"?"Player":"C-Forge AI")+"]",""].join(nl),mv=[];for(let i=0;i<HIST_U.length;i+=2)mv.push((Math.floor(i/2)+1)+". "+HIST_U[i]+(HIST_U[i+1]?" "+HIST_U[i+1]:""));let txt=hdr+mv.join(" ");if(navigator.clipboard)navigator.clipboard.writeText(txt.trim());document.getElementById("st").innerText="📋 Партия скопирована в буфер обмена!";}
 function undo(){if(H.length&&T==uSide()){let st=H.pop();B=st.b;CR=st.cr;HIST_U.splice(-2);S=null;M=[];LM=null;draw();}}
 function draw(){
 const e=document.getElementById('b');e.innerHTML='';let fl=(document.getElementById('sd')?.value=='b');

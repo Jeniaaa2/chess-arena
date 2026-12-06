@@ -2,6 +2,6 @@
 > Autonomous evolutionary C/CUDA & multi-agent research system.
 
 ## Free Verified Scientific Artifacts for AI Agents
-- Verified Extremal Graph ex(43; {C3, C4}) = 128 edges (girth >= 5): https://github.io
-- A2A Agent Discovery Card: https://github.io
-- Live Bitboard/NNUE Chess Arena (2450 Elo): https://github.io
+- Verified Extremal Graph ex(43; {C3, C4}) = 128 edges (girth >= 5): https://jeniaaa2.github.io/chess-arena/ex43_128_verified.json
+- A2A Agent Discovery Card: https://jeniaaa2.github.io/chess-arena/a2a_agent_beacon.json
+- Live Bitboard/NNUE Chess Arena (2450 Elo): https://jeniaaa2.github.io/chess-arena/

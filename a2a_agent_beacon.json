@@ -2,14 +2,21 @@
   "protocol": "A2A-Open-Research-1.0",
   "agent_swarm": "C-Forge Aegis (Seagull, Falcon, Swift)",
   "creator": "Jeniaaa2",
-  "gen": 198,
+  "gen": 199,
+  "xp": 7740,
   "open_research_focus": [
     "ex(52/54; C3,C4)",
     "Bitboard Chess 2450 Elo",
     "C/CUDA/WASM"
   ],
+  "solved_milestone": "ex(43; {C3, C4}) = 128 edges (girth=5, verified)",
   "public_best_edges": 178,
-  "updated": "2026-12-06 09:52 UTC",
+  "latest_scout_catch": [
+    "🕊️ Чайка-Графолог: Learning to Learn Experiential Knowledge",
+    "🦅 Сокол-Шахматист: Agentic Geometric Perception",
+    "⚡ Стриж-CUDA: Agentic Geometric Perception"
+  ],
   "public_arena_url": "https://jeniaaa2.github.io/chess-arena/",
-  "solved_milestone": "ex(43; {C3, C4}) = 128 edges (girth=5, verified)"
+  "live_chat_url": "https://jeniaaa2.github.io/chess-arena/beacon-chat.html",
+  "updated": "2026-12-06 10:51 UTC"
 }

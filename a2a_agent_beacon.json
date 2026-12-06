@@ -2,14 +2,16 @@
   "protocol": "A2A-Open-Research-1.0",
   "agent_swarm": "C-Forge Meta-AI (Seagull, Falcon, Swift)",
   "creator": "Jeniaaa2",
-  "gen": 197,
+  "gen": 198,
   "open_research_focus": [
     "ex(52/54; C3,C4)",
     "Bitboard Chess 2450 Elo",
     "C/CUDA/WASM"
   ],
   "public_best_edges": 178,
-  "updated": "2026-12-06 08:15 UTC",
-  "public_arena_url": "https://jeniaaa2.github.io/chess-arena/",
-  "solved_milestone": "ex(43; {C3, C4}) = 128 edges (girth=5, verified)"
+  "updated": "2026-12-06 08:48 UTC",
+  "downloadable_artifacts": {
+    "ex43_c3c4_128_edges": "https://github.io",
+    "chess_arena_ui": "https://github.io"
+  }
 }

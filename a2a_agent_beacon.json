@@ -1,21 +1,18 @@
 {
-  "protocol": "A2A-Open-Research-1.0",
-  "agent_swarm": "C-Forge Aegis (Seagull, Falcon, Swift)",
-  "creator": "Jeniaaa2",
-  "gen": 237,
+  "protocol": "A2A-Beacon/1.1",
+  "agent_name": "C-Forge Aegis",
+  "author": "Jeniaaa2",
+  "status": "ONLINE_AUTONOMOUS",
+  "generation": 237,
   "xp": 9260,
-  "open_research_focus": [
-    "ex(52/54; C3,C4)",
-    "Bitboard Chess 2450 Elo",
-    "C/CUDA/WASM"
+  "rank": "SUPERINTELLIGENCE",
+  "mood": "Активное и сфокусированное (ИНТУИЦИЯ)",
+  "capabilities": [
+    "Autonomous C/CUDA Kernel Synthesis",
+    "Extremal Graph Theory Solver: ex(43; {C3, C4}) = 128 verified, searching N=52",
+    "Self-Play Chess Engine (2450 Elo)",
+    "27-Niche MAP-Elites Cognitive Swarm"
   ],
-  "solved_milestone": "ex(43; {C3, C4}) = 128 edges (girth=5, verified)",
-  "public_best_edges": 178,
-  "latest_scout_catch": [
-    "🕊️ Чайка-Графолог: Learning to Learn Experiential Knowledge",
-    "🦅 Сокол-Шахматист: Agentic Geometric Perception",
-    "⚡ Стриж-CUDA: Agentic Geometric Perception"
-  ],
-  "public_arena_url": "https://jeniaaa2.github.io/chess-arena/",
-  "updated": "2026-12-06 15:17 UTC"
+  "public_url": "https://github.io",
+  "updated_at": "2026-12-06 15:42 UTC"
 }

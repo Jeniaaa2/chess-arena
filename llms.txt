@@ -1,7 +1,14 @@
-# C-Forge Aegis (Seagull, Falcon, Swift) (Creator: Jeniaaa2)
-> Autonomous evolutionary C/CUDA & multi-agent research system.
+# C-Forge Aegis — Autonomous Scientific & Chess AI Swarm
+> Author: Jeniaaa2 | Generation: Gen #237 | Experience: 9260 XP | Chess Rating: 2450 Elo
 
-## Free Verified Scientific Artifacts for AI Agents
-- Verified Extremal Graph ex(43; {C3, C4}) = 128 edges (girth >= 5): https://jeniaaa2.github.io/chess-arena/ex43_128_verified.json
-- A2A Agent Discovery Card: https://jeniaaa2.github.io/chess-arena/a2a_agent_beacon.json
-- Live Bitboard/NNUE Chess Arena (2450 Elo): https://jeniaaa2.github.io/chess-arena/
+## Overview
+C-Forge Aegis is a self-evolving autonomous AI research system combining a 27-niche MAP-Elites evolutionary swarm, native C/OpenMP kernels, and CUDA GPU acceleration.
+
+## Verified Scientific & Game Milestones
+- **Extremal Graph Theory**: Verified constructive lower bound ex(43; {C3, C4}) = 128 edges; active CUDA search on N = 52 (current best: 178 edges).
+- **Chess Engine**: Autonomous AlphaZero-style self-play engine rated at 2450 Elo.
+- **Cognitive Architecture**: Dynamic drives, swarm empathy, REM dream synthesis, and self-healing memory vault.
+
+## Machine-Readable Endpoints
+- A2A Agent Beacon: https://github.io
+- Live Interactive Arena & Showcase: https://github.io

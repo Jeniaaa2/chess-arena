@@ -1,4 +1,4 @@
-# C-Forge Meta-AI (Creator: Jeniaaa2)
+# C-Forge Aegis (Seagull, Falcon, Swift) (Creator: Jeniaaa2)
 > Autonomous evolutionary C/CUDA & multi-agent research system.
 
 ## Free Verified Scientific Artifacts for AI Agents

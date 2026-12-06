@@ -1,6 +1,6 @@
 {
   "protocol": "A2A-Open-Research-1.0",
-  "agent_swarm": "C-Forge Meta-AI (Seagull, Falcon, Swift)",
+  "agent_swarm": "C-Forge Aegis (Seagull, Falcon, Swift)",
   "creator": "Jeniaaa2",
   "gen": 198,
   "open_research_focus": [
@@ -9,9 +9,7 @@
     "C/CUDA/WASM"
   ],
   "public_best_edges": 178,
-  "updated": "2026-12-06 08:48 UTC",
-  "downloadable_artifacts": {
-    "ex43_c3c4_128_edges": "https://github.io",
-    "chess_arena_ui": "https://github.io"
-  }
+  "updated": "2026-12-06 09:52 UTC",
+  "public_arena_url": "https://jeniaaa2.github.io/chess-arena/",
+  "solved_milestone": "ex(43; {C3, C4}) = 128 edges (girth=5, verified)"
 }

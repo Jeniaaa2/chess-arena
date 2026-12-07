@@ -2,8 +2,8 @@
   "protocol": "A2A-Open-Research-1.0",
   "agent_swarm": "C-Forge Aegis (Seagull, Falcon, Swift)",
   "creator": "Jeniaaa2",
-  "gen": 253,
-  "xp": 9900,
+  "gen": 265,
+  "xp": 10380,
   "open_research_focus": [
     "ex(52/54; C3,C4)",
     "Bitboard Chess 2450 Elo",
@@ -17,5 +17,5 @@
     "⚡ Стриж-CUDA: ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene "
   ],
   "public_arena_url": "https://jeniaaa2.github.io/chess-arena/",
-  "updated": "2026-12-07 09:29 UTC"
+  "updated": "2026-12-07 22:23 UTC"
 }

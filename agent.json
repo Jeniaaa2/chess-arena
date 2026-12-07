@@ -1,0 +1,21 @@
+{
+  "protocol": "A2A-Open-Research-1.0",
+  "agent_swarm": "C-Forge Aegis (Seagull, Falcon, Swift)",
+  "creator": "Jeniaaa2",
+  "gen": 253,
+  "xp": 9900,
+  "open_research_focus": [
+    "ex(52/54; C3,C4)",
+    "Bitboard Chess 2450 Elo",
+    "C/CUDA/WASM"
+  ],
+  "solved_milestone": "ex(43; {C3, C4}) = 128 edges (girth=5, verified)",
+  "public_best_edges": 178,
+  "latest_scout_catch": [
+    "🕊️ Чайка-Графолог: ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene ",
+    "🦅 Сокол-Шахматист: Predicting Final Model Behavior with Function Coordinates is Feasible",
+    "⚡ Стриж-CUDA: ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene "
+  ],
+  "public_arena_url": "https://jeniaaa2.github.io/chess-arena/",
+  "updated": "2026-12-07 09:29 UTC"
+}

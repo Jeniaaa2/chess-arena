@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
-<title>Шахматы NNUE Gen #253</title><style>
+<title>Шахматы NNUE Gen #255</title><style>
 body{margin:0;background:#0b1120;color:#f8fafc;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:8px;touch-action:none}
 h2{margin:4px 0;font-size:16px;color:#38bdf8}
 .bar{display:flex;gap:6px;margin:6px 0;flex-wrap:wrap;justify-content:center}
@@ -19,7 +19,7 @@ td.hint{box-shadow:inset 0 0 0 4px #0ea5e9;background:#bae6fd!important}
 .st{margin-top:8px;background:#1e293b;padding:10px 14px;border-radius:10px;font-size:15px;text-align:center;width:min(94vw,496px);box-sizing:border-box}
 .th{font-size:11px;color:#38bdf8;margin-top:3px}
 </style></head><body>
-<h2>♟️ Шахматы NNUE-PVS [01.12.2026] (Gen #253 • 9900 XP)</h2>
+<h2>♟️ Шахматы NNUE-PVS + Champ32979-Zobrist64 [01.12.2026] (Gen #255 • 9980 XP)</h2>
 <div class="bar">
 <select id="lv"><option value="3">Клубный (гл. 3)</option><option value="4">Мастер 2200+ (гл. 4)</option><option value="5">Гроссмейстер MAX (гл. 5)</option>
         <option value="7" selected>Сверхразум ULTRA (гл. 7)</option><option value="12">Абсолют GOD-MODE (гл. 12 LMR)</option></select>
@@ -164,7 +164,7 @@ if(bb>=2)s+=35;if(wb>=2)s-=35;if(isEndgame(b))s+=endgameBonus(b);return s;
 function moveScore(b,m){
 let sc=0,vic=b[m.tr][m.tc],att=b[m.fr][m.fc];
 if(vic)sc+=12*(V[vic.toLowerCase()]||0)-(V[att.toLowerCase()]||0);
-if(m.castle)sc+=85;if((att=='P'&&m.tr==0)||(att=='p'&&m.tr==7))sc+=850;return sc;
+if(m.castle)sc+=85;if((att=='P'&&m.tr==0)||(att=='p'&&m.tr==7))sc+=850;let uci=String.fromCharCode(97+m.fc)+(8-m.fr)+String.fromCharCode(97+m.tc)+(8-m.tr);if(AZ_POL[uci])sc+=Math.round(AZ_POL[uci]*120);return sc;
 }
 function orderMoves(b,ms){return ms.sort((x,y)=>moveScore(b,y)-moveScore(b,x));}
 function quiesce(b,a,bt,mx,qd){
@@ -178,9 +178,14 @@ if(stand<=a)return a;if(stand<bt)bt=stand;
 for(let m of orderMoves(b,lm(b,'w',{K:0,Q:0,k:0,q:0}).filter(m=>b[m.tr][m.tc]||m.epc))){let sc=quiesce(mv(b,m),a,bt,1,qd+1);if(sc<=a)return a;if(sc<bt)bt=sc;}
 return bt;
 }}
+const PIDX={P:0,N:1,B:2,R:3,Q:4,K:5,p:6,n:7,b:8,r:9,q:10,k:11};
+function champ32979Mix(i){let x=(BigInt(i)+32979n)*13787848793156543929n&0xFFFFFFFFFFFFFFFFn;x^=x>>18n;x=(x*0x2545F4914F6CDD1Dn)&0xFFFFFFFFFFFFFFFFn;return x^(x>>34n);}
+const ZOB=Array.from({length:784},(_,i)=>champ32979Mix(i+1));
+function zobHash(b,s,cr){let h=s==='b'?ZOB[768]:0n;if(cr.K)h^=ZOB[769];if(cr.Q)h^=ZOB[770];if(cr.k)h^=ZOB[771];if(cr.q)h^=ZOB[772];for(let r=0;r<8;r++)for(let c=0;c<8;c++){let p=b[r][c];if(p)h^=ZOB[PIDX[p]*64+r*8+c];}return h;}
+const AZ_POL={"e2e4": 0.816, "d2d4": -0.145, "c2c4": 0.808, "g1f3": -0.109, "e7e5": 0.876, "c7c5": -0.352, "g8f6": 0.794, "e7e6": 0.0};
 function ab(b,d,a,bt,mx,cr){
 N++;let s=mx?'b':'w';if(d<=0)return quiesce(b,a,bt,mx,0);
-let key=b.map(r=>r.join('')).join('/')+s+cr.K+cr.Q+cr.k+cr.q,hit=TT.get(key);
+let key=zobHash(b,s,cr),hit=TT.get(key);
 if(hit&&hit.d>=d){if(hit.f==0)return hit.v;if(hit.f==1&&hit.v>a)a=hit.v;else if(hit.f==2&&hit.v<bt)bt=hit.v;if(a>=bt)return hit.v;}
 let origA=a,ms=orderMoves(b,lm(b,s,cr));
 if(!ms.length)return chk(b,s)?(mx?-99999-d:99999+d):0;

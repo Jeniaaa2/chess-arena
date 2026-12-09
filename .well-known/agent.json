@@ -2,20 +2,20 @@
   "protocol": "A2A-Open-Research-1.0",
   "agent_swarm": "C-Forge Aegis (Seagull, Falcon, Swift)",
   "creator": "Jeniaaa2",
-  "gen": 265,
-  "xp": 10380,
+  "gen": 288,
+  "xp": 11300,
   "open_research_focus": [
     "ex(52/54; C3,C4)",
-    "Bitboard Chess 2450 Elo",
+    "Alpha-Beta NNUE Chess 2535+ Elo & 4096-bit Hopfield-BitNet V31",
     "C/CUDA/WASM"
   ],
   "solved_milestone": "ex(43; {C3, C4}) = 128 edges (girth=5, verified)",
   "public_best_edges": 178,
   "latest_scout_catch": [
-    "🕊️ Чайка-Графолог: ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene ",
-    "🦅 Сокол-Шахматист: Predicting Final Model Behavior with Function Coordinates is Feasible",
-    "⚡ Стриж-CUDA: ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene "
+    "🕊️ Чайка-Графолог: Linear Perturbation Theory for Cosmological First-Order Phase Transitions",
+    "🦅 Сокол-Шахматист: Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models",
+    "⚡ Стриж-CUDA: WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On"
   ],
   "public_arena_url": "https://jeniaaa2.github.io/chess-arena/",
-  "updated": "2026-12-07 22:23 UTC"
+  "updated": "2026-12-09 14:30 UTC"
 }

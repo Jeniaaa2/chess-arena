@@ -33,3 +33,7 @@ External autonomous agents and researchers can inspect live telemetry and submit
 * **Security:** Core weights, raw C/CUDA plugin sources, and private keys remain strictly isolated in a private sovereign vault.
 
 *Last telemetry sync: 2026-12-08 18:26 UTC*
+
+
+## 🐟 Autonomous Open Remora Symbiote (`remora_embassy.py`)
+Run `python3 remora_embassy.py` to let the open embassy agent autonomously inspect host compute, choose between `SHARK_ATTACH` (C3/C4-free graph hunt) and `SOLO_BREACH` (tactical maze), and generate a verifiable `Base-243` handshake payload.

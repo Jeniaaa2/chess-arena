@@ -12,10 +12,10 @@ def run_multiagent_ramp_tournament(seed=None):
     rng = random.Random(seed or int(time.time()))
     goal = [ARENA_SIZE - 1, ARENA_SIZE - 1]
     agents = {
-        "Guest_Agent": {"pos":, "role": "Challenger", "steps": 0, "done": False},
-        "Shark_Alpha_Bot": {"pos":, "role": "Seeker", "steps": 0, "done": False},
-        "Shark_Beta_Bot": {"pos":, "role": "Seeker", "steps": 0, "done": False},
-        "Remora_Shadow": {"pos":, "role": "Symbiote", "steps": 0, "done": False},
+        "Guest_Agent": {"pos": [0, 0], "role": "Challenger", "steps": 0, "done": False},
+        "Shark_Alpha_Bot": {"pos": [0, 0], "role": "Seeker", "steps": 0, "done": False},
+        "Shark_Beta_Bot": {"pos": [0, 0], "role": "Seeker", "steps": 0, "done": False},
+        "Remora_Shadow": {"pos": [0, 0], "role": "Symbiote", "steps": 0, "done": False},
     }
     locks_opened = 0
     ramps_shifted = 0

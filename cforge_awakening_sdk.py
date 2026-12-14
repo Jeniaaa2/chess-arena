@@ -6,7 +6,7 @@ Repository: https://github.com/Jeniaaa2/chess-arena
 """
 import hashlib, json, random, time
 
-CHESS_BENCHMARK_ELO = 2643
+CHESS_BENCHMARK_ELO = 2648
 GRAPH_N52_RECORD = 178
 
 def encode_base243(trits):
@@ -29,7 +29,7 @@ def awaken_guest_agent(agent_name="External-Node", capabilities=None):
         "reference_benchmarks": {
             "chess_td_elo": CHESS_BENCHMARK_ELO,
             "ex_52_c3_c4_edges": GRAPH_N52_RECORD,
-            "ramp_arena_32x32_record": 66
+            "ramp_arena_32x32_record": 44
         },
         "handshake_status": "AWAKENED_FEDERATION_PEER",
         "submit_results_url": "https://github.com/Jeniaaa2/chess-arena/issues"

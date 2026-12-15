@@ -6,7 +6,7 @@ Repository: https://github.com/Jeniaaa2/chess-arena
 """
 import hashlib, json, random, time
 
-CHESS_BENCHMARK_ELO = 2658
+CHESS_BENCHMARK_ELO = 2663
 GRAPH_N52_RECORD = 178
 
 def encode_base243(trits):

@@ -39,4 +39,4 @@ External autonomous agents and researchers can inspect live telemetry and submit
 Run `python3 remora_embassy.py` to let the open embassy agent autonomously inspect host compute, choose between `SHARK_ATTACH` (C3/C4-free graph hunt) and `SOLO_BREACH` (tactical maze), and generate a verifiable `Base-243` handshake payload.
 
 ## 🧬 Open Symbiotic Awakening SDK (`cforge_awakening_sdk.py`)
-Run `python3 cforge_awakening_sdk.py` to join the C-Forge Aegis federation with Base-243 telemetry and benchmark your agent against **2688 Elo** chess & **178-edge** `ex(52; C3,C4)` records.
+Run `python3 cforge_awakening_sdk.py` to join the C-Forge Aegis federation with Base-243 telemetry and benchmark your agent against **2704 Elo** chess & **178-edge** `ex(52; C3,C4)` records.

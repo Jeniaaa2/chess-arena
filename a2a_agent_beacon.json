@@ -21,5 +21,12 @@
   "chess_td_elo": 2704,
   "ex_52_c3_c4_edges": 178,
   "awakening_sdk": "cforge_awakening_sdk.py",
-  "sparring_arena": "remora_embassy.py"
+  "sparring_arena": "remora_embassy.py",
+  "updated_at": "2026-12-18 18:13 UTC",
+  "generation": 371,
+  "swarm_xp": 21789,
+  "chess_fide_elo": 1316,
+  "chess_games": 3248,
+  "graph_ex52_c3_c4_edges": 178,
+  "ternary_packing": "Base-243 (5 trits/byte, GPU T4 fitness=196.895)"
 }

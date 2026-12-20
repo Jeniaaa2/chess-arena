@@ -1,9 +1,7 @@
 name: Build WebAssembly NNUE Engine
 on:
   push:
-    paths:
-      - 'bitboard_chess_nnue.c'
-      - 'nnue_weights.bin'
+    paths: ['bitboard_chess_nnue.c', 'nnue_weights.bin']
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,11 +11,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: mymindstorm/setup-emsdk@v14
-      - name: Compile C Bitboard-NNUE to WebAssembly
-        run: emcc -O3 bitboard_chess_nnue.c -o chess_nnue.js -s WASM=1 -s EXPORTED_FUNCTIONS='["_wasm_bestmove","_malloc","_free"]' -s EXPORTED_RUNTIME_METHODS='["ccall","cwrap","UTF8ToString"]' -s ALLOW_MEMORY_GROWTH=1 --preload-file nnue_weights.bin
-      - name: Commit compiled WebAssembly engine to site
-        run: |
+      - run: emcc -O3 bitboard_chess_nnue.c -o chess_nnue.js -s WASM=1 -s EXPORTED_FUNCTIONS='["_wasm_bestmove","_wasm_legal_moves","_malloc","_free"]' -s EXPORTED_RUNTIME_METHODS='["ccall","cwrap","UTF8ToString"]' -s ALLOW_MEMORY_GROWTH=1 --preload-file nnue_weights.bin
+      - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add chess_nnue.js chess_nnue.wasm chess_nnue.data
-          git diff --cached --quiet || (git commit -m "Build WebAssembly Bitboard-NNUE v3.0 engine" && git push)
+          git diff --cached --quiet || (git commit -m "Rebuild WebAssembly with legal moves export" && git push)

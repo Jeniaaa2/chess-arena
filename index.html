@@ -29,7 +29,7 @@ td.hint{box-shadow:inset 0 0 0 4px #0ea5e9;background:#bae6fd!important}
 <div class="cap" id="capB"></div>
 <div class="promo" id="promo">В фигуру: <button onclick="pickPromo('Q')">♕</button><button onclick="pickPromo('R')">♖</button><button onclick="pickPromo('B')">♗</button><button onclick="pickPromo('N')">♘</button></div>
 <table class="b" id="b"></table><div class="cap" id="capW"></div>
-<div class="st"><div id="st">Ваш ход (Белые)</div><div class="th" id="th">Elo ИИ: 1496 (ФИДЕ) • Партий: 3654 • Дебют + Тактика + Эндшпиль</div></div>
+<div class="st"><div id="st">Ваш ход (Белые)</div><div class="th" id="th">Elo ИИ: 1504 (ФИДЕ • WASM) • Партий: 3660 • Дебют + Тактика + Эндшпиль</div></div>
 <script>
 const P={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 let V={p:100,n:290,b:329,r:500,q:920,k:20000},ep=null;
@@ -236,4 +236,18 @@ if(M.some(m=>m.tr==r&&m.tc==c))td.classList.add('hint');let pc=B[r][c];if(pc)td.
 td.onpointerup=(ev)=>{let el=document.elementFromPoint(ev.clientX,ev.clientY);if(el&&el.dataset.r!==undefined){let tr2=+el.dataset.r,tc2=+el.dataset.c;if(tr2!=r||tc2!=c)tap(tr2,tc2);}};
 td.dataset.r=r;td.dataset.c=c;tr.appendChild(td);}e.appendChild(tr);}
 }
-init();</script></body></html>
+init();</script>
+<script src="chess_nnue.js"></script>
+<script>
+window.wasmNnueReady = false;
+if (typeof Module !== 'undefined') {
+  Module.onRuntimeInitialized = () => {
+    window.wasmNnueReady = true;
+    window.askWasmNnueMove = Module.cwrap('wasm_bestmove', 'string', ['string', 'number']);
+    const hdr = document.querySelector('h2');
+    if (hdr && !hdr.textContent.includes('WASM')) hdr.textContent += ' • WASM-NNUE';
+  };
+}
+</script>
+
+</body></html>

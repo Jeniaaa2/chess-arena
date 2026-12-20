@@ -301,6 +301,30 @@ const char* wasm_bestmove(const char *moves_str, int movetime_ms) {
     move_str(best, wasm_best_buf);
     return wasm_best_buf;
 }
+
+static char wasm_moves_buf[4096];
+EMSCRIPTEN_KEEPALIVE
+const char* wasm_legal_moves(const char *moves_str) {
+    static int inited = 0;
+    if (!inited) { init_all(); load_nnue("nnue_weights.bin"); inited = 1; }
+    Pos p; startpos(&p);
+    if (moves_str && moves_str[0]) {
+        char buf[4096]; strncpy(buf, moves_str, sizeof(buf) - 1); buf[sizeof(buf) - 1] = 0;
+        char *sp, *tok = strtok_r(buf, " \t\r\n", &sp);
+        while (tok) { apply_uci_move(&p, tok); tok = strtok_r(NULL, " \t\r\n", &sp); }
+    }
+    uint32_t m[256]; int n = gen(&p, m, 0), pos = 0;
+    wasm_moves_buf[0] = 0;
+    for (int i = 0; i < n; i++) {
+        Pos np = p;
+        if (step(&np, m[i])) {
+            char mb[8]; move_str(m[i], mb);
+            pos += snprintf(wasm_moves_buf + pos, sizeof(wasm_moves_buf) - pos, "%s%s", pos ? " " : "", mb);
+        }
+    }
+    return wasm_moves_buf;
+}
+
 #endif
 
 int main(int argc, char **argv) {

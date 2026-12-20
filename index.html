@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Шахматы NNUE Gen #402 • WASM Bitboard v3.0</title>
-<script src="https://cloudflare.com"></script>
 <style>
   :root { --bg: #161512; --card: #262421; --light: #eeeed2; --dark: #769656; --sel: rgba(255,255,51,.55); --last: rgba(155,199,0,.45); }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -26,7 +25,7 @@
   .sq.sel::after { background: var(--sel); }
   .sq.last::after { background: var(--last); }
   .sq.hint::before { content: ""; width: 28%; height: 28%; border-radius: 50%; background: rgba(0,0,0,.22); position: absolute; z-index: 2; }
-  .piece { z-index: 3; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); transition: transform .08s; }
+  .piece { z-index: 3; filter: drop-shadow(0 2px 2px rgba(0,0,0,.45)); }
   .w-p { color: #fff; text-shadow: 0 0 2px #000, 0 1px 3px #000; }
   .b-p { color: #181818; text-shadow: 0 0 1px rgba(255,255,255,.35); }
   .coord { position: absolute; font-size: .62rem; font-weight: 700; opacity: .75; pointer-events: none; }
@@ -55,101 +54,104 @@
   <button onclick="undoMove()">↩ Назад</button>
 </div>
 <div class="board-wrap"><div id="board"></div></div>
-<div class="status"><span id="st">Ваш ход (Белые)</span><span id="info" style="color:#8bc34a;font-size:.78rem;">12×uint64 + NNUE 768×64</span></div>
+<div class="status"><span id="st">Загрузка C-ядра ФИДЕ…</span><span style="color:#8bc34a;font-size:.78rem;">100% Native C/WASM</span></div>
 <div class="pgn" id="pgn">Ходы партии появятся здесь…</div>
 <script src="chess_nnue.js"></script>
 <script>
-const G = { wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙', bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟' };
-let game = new Chess(), userCol = 'w', sel = null, uciHist = [], wasmOk = false, askWasm = null;
+const G = { K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙', k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟' };
+const INIT = ['rnbqkbnr','pppppppp','........','........','........','........','PPPPPPPP','RNBQKBNR'];
+let grid = [], userCol = 'w', turn = 'w', sel = null, uciHist = [], legalList = [], askBest = null, askLegal = null;
 
-if (typeof Module !== 'undefined') {
-  Module.onRuntimeInitialized = () => {
-    wasmOk = true;
-    askWasm = Module.cwrap('wasm_bestmove', 'string', ['string', 'number']);
-    document.getElementById('engBadge').textContent = 'WASM-NNUE Активен';
-    if (game.turn() !== userCol) setTimeout(aiTurn, 150);
-  };
+function sqToRC(s) { return [8 - parseInt(s[1], 10), s.charCodeAt(0) - 97]; }
+function rcToSq(r, c) { return 'abcdefgh'[c] + (8 - r); }
+
+function rebuildBoard() {
+  grid = INIT.map(row => row.split(''));
+  turn = 'w';
+  for (const m of uciHist) {
+    const [r1, c1] = sqToRC(m.slice(0, 2)), [r2, c2] = sqToRC(m.slice(2, 4));
+    let pc = grid[r1][c1];
+    if ((pc === 'P' || pc === 'p') && c1 !== c2 && grid[r2][c2] === '.') grid[r1][c2] = '.';
+    if ((pc === 'K' || pc === 'k') && Math.abs(c2 - c1) === 2) {
+      if (c2 === 6) { grid[r1][5] = grid[r1][7]; grid[r1][7] = '.'; }
+      if (c2 === 2) { grid[r1][3] = grid[r1][0]; grid[r1][0] = '.'; }
+    }
+    if (m[4]) pc = (turn === 'w') ? m[4].toUpperCase() : m[4].toLowerCase();
+    grid[r2][c2] = pc; grid[r1][c1] = '.';
+    turn = (turn === 'w') ? 'b' : 'w';
+  }
+  if (askLegal) {
+    const raw = askLegal(uciHist.join(' ')).trim();
+    legalList = raw ? raw.split(' ') : [];
+  }
 }
-
-function sqName(r, c) { return 'abcdefgh'[c] + (8 - r); }
 
 function render() {
   const b = document.getElementById('board'); b.innerHTML = '';
-  const hist = game.history({ verbose: true }), last = hist[hist.length - 1];
-  const hints = sel ? game.moves({ square: sel, verbose: true }).map(m => m.to) : [];
+  const last = uciHist[uciHist.length - 1] || '';
+  const hints = sel ? legalList.filter(m => m.startsWith(sel)).map(m => m.slice(2, 4)) : [];
   for (let i = 0; i < 64; i++) {
     const r = userCol === 'w' ? (i >> 3) : (7 - (i >> 3));
     const c = userCol === 'w' ? (i & 7) : (7 - (i & 7));
-    const sq = sqName(r, c), p = game.get(sq);
+    const sq = rcToSq(r, c), pc = grid[r][c];
     const d = document.createElement('div');
     d.className = 'sq ' + ((r + c) % 2 === 0 ? 'l' : 'd');
     if (sel === sq) d.classList.add('sel');
-    if (last && (last.from === sq || last.to === sq)) d.classList.add('last');
+    if (last && (last.startsWith(sq) || last.slice(2, 4) === sq)) d.classList.add('last');
     if (hints.includes(sq)) d.classList.add('hint');
     if ((userCol === 'w' && c === 0) || (userCol === 'b' && c === 7)) d.innerHTML += `<span class="coord c-rank">${8 - r}</span>`;
     if ((userCol === 'w' && r === 7) || (userCol === 'b' && r === 0)) d.innerHTML += `<span class="coord c-file">${'abcdefgh'[c]}</span>`;
-    if (p) {
+    if (pc !== '.') {
       const sp = document.createElement('span');
-      sp.className = 'piece ' + (p.color === 'w' ? 'w-p' : 'b-p');
-      sp.textContent = G[p.color + p.type.toUpperCase()];
-      d.appendChild(sp);
+      sp.className = 'piece ' + (pc === pc.toUpperCase() ? 'w-p' : 'b-p');
+      sp.textContent = G[pc]; d.appendChild(sp);
     }
     d.onclick = () => onClickSq(sq);
     b.appendChild(d);
   }
-  document.getElementById('pgn').textContent = game.pgn() || 'Ваш ход…';
-  updateStatus();
-}
-
-function updateStatus() {
+  document.getElementById('pgn').textContent = uciHist.length ? uciHist.join(' ') : 'Ваш ход…';
   const st = document.getElementById('st');
-  if (game.in_checkmate()) st.textContent = 'Мат! ' + (game.turn() === 'w' ? 'Победили Чёрные' : 'Победили Белые');
-  else if (game.in_draw()) st.textContent = 'Ничья по правилам ФИДЕ';
-  else st.textContent = (game.turn() === userCol ? 'Ваш ход' : 'Думает Bitboard-NNUE…') + (game.in_check() ? ' (ШАХ!)' : '');
+  if (askLegal && legalList.length === 0) st.textContent = 'Партия окончена (Мат или Пат по правилам ФИДЕ)';
+  else st.textContent = (turn === userCol ? 'Ваш ход (' + (userCol === 'w' ? 'Белые' : 'Чёрные') + ')' : 'Думает Bitboard-NNUE…');
 }
 
 function onClickSq(sq) {
-  if (game.game_over() || game.turn() !== userCol) return;
+  if (!askLegal || turn !== userCol || !legalList.length) return;
   if (sel) {
-    const mv = game.move({ from: sel, to: sq, promotion: 'q' });
+    const mv = legalList.find(m => m.startsWith(sel + sq));
     if (mv) {
-      uciHist.push(mv.from + mv.to + (mv.promotion || ''));
-      sel = null; render();
-      if (!game.game_over()) setTimeout(aiTurn, 60);
+      uciHist.push(mv); sel = null; rebuildBoard(); render();
+      if (legalList.length) setTimeout(aiTurn, 50);
       return;
     }
   }
-  const p = game.get(sq);
-  sel = (p && p.color === userCol) ? sq : null;
-  render();
+  const [r, c] = sqToRC(sq), pc = grid[r][c];
+  const isOwn = pc !== '.' && ((userCol === 'w' && pc === pc.toUpperCase()) || (userCol === 'b' && pc === pc.toLowerCase()));
+  sel = isOwn ? sq : null; render();
 }
 
 function aiTurn() {
-  if (game.game_over() || game.turn() === userCol) return;
+  if (!askBest || turn === userCol || !legalList.length) return;
   const mt = parseInt(document.getElementById('lvl').value, 10) || 220;
-  let uci = '';
-  if (wasmOk && askWasm) {
-    uci = askWasm(uciHist.join(' '), mt);
-  }
-  let mv = uci && uci.length >= 4 ? game.move({ from: uci.slice(0,2), to: uci.slice(2,4), promotion: uci[4] || 'q' }) : null;
-  if (!mv) {
-    const all = game.moves({ verbose: true });
-    if (all.length) mv = game.move(all[Math.floor(Math.random() * all.length)]);
-  }
-  if (mv) uciHist.push(mv.from + mv.to + (mv.promotion || ''));
-  render();
+  const mv = askBest(uciHist.join(' '), mt).trim();
+  if (mv && legalList.includes(mv)) uciHist.push(mv);
+  else if (legalList.length) uciHist.push(legalList[0]);
+  rebuildBoard(); render();
 }
 
-function newGame(col) {
-  userCol = col || 'w'; game = new Chess(); sel = null; uciHist = []; render();
-  if (userCol === 'b') setTimeout(aiTurn, 150);
-}
+function newGame(col) { userCol = col || 'w'; uciHist = []; sel = null; rebuildBoard(); render(); if (userCol === 'b') setTimeout(aiTurn, 120); }
+function undoMove() { if (uciHist.length >= 2) { uciHist.splice(-2); sel = null; rebuildBoard(); render(); } }
 
-function undoMove() {
-  game.undo(); game.undo(); uciHist.splice(-2); sel = null; render();
+if (typeof Module !== 'undefined') {
+  Module.onRuntimeInitialized = () => {
+    askBest = Module.cwrap('wasm_bestmove', 'string', ['string', 'number']);
+    askLegal = Module.cwrap('wasm_legal_moves', 'string', ['string']);
+    document.getElementById('engBadge').textContent = 'WASM-NNUE Активен';
+    rebuildBoard(); render();
+    if (userCol === 'b') setTimeout(aiTurn, 120);
+  };
 }
-
-render();
+rebuildBoard(); render();
 </script>
 </body>
 </html>

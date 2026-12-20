@@ -60,7 +60,7 @@ const G = { K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙', k:'♚',q:'♛',r:'
 const INIT = ['rnbqkbnr','pppppppp','........','........','........','........','PPPPPPPP','RNBQKBNR'];
 let grid = [], userCol = 'w', turn = 'w', sel = null, uciHist = [], legalList = [], askBest = null, askLegal = null;
 
-var Module = {
+var Module = { locateFile: function(p) { return p + '?v=4'; },
   onRuntimeInitialized: function() {
     try {
       askBest = Module.cwrap('wasm_bestmove', 'string', ['string', 'number']);
@@ -98,11 +98,24 @@ function fallbackMoves() {
       for (const dc of [-1, 1]) if (r + dir >= 0 && r + dir < 8 && c + dc >= 0 && c + dc < 8) {
         const dst = grid[r + dir][c + dc];
         if (dst !== '.' && !isOwn(dst, turn)) add(r + dir, c + dc);
+        const lm = uciHist[uciHist.length - 1];
+        if (dst === '.' && lm && lm.length === 4) {
+          const [lr1, lc1] = sqToRC(lm.slice(0,2)), [lr2, lc2] = sqToRC(lm.slice(2,4));
+          if (Math.abs(lr1 - lr2) === 2 && lr2 === r && lc2 === c + dc && grid[r][c+dc].toLowerCase() === 'p') add(r + dir, c + dc);
+        }
       }
     } else if (t === 'n') {
       for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]) add(r + dr, c + dc);
     } else if (t === 'k') {
       for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (dr || dc) add(r + dr, c + dc);
+      if (turn === 'w' && r === 7 && c === 4 && !uciHist.some(m => m.startsWith('e1'))) {
+        if (grid[7][5] === '.' && grid[7][6] === '.' && grid[7][7] === 'R' && !uciHist.some(m => m.startsWith('h1'))) res.push('e1g1');
+        if (grid[7][3] === '.' && grid[7][2] === '.' && grid[7][1] === '.' && grid[7][0] === 'R' && !uciHist.some(m => m.startsWith('a1'))) res.push('e1c1');
+      }
+      if (turn === 'b' && r === 0 && c === 4 && !uciHist.some(m => m.startsWith('e8'))) {
+        if (grid[0][5] === '.' && grid[0][6] === '.' && grid[0][7] === 'r' && !uciHist.some(m => m.startsWith('h8'))) res.push('e8g8');
+        if (grid[0][3] === '.' && grid[0][2] === '.' && grid[0][1] === '.' && grid[0][0] === 'r' && !uciHist.some(m => m.startsWith('a8'))) res.push('e8c8');
+      }
     } else {
       const dirs = t === 'r' ? [[1,0],[-1,0],[0,1],[0,-1]] : t === 'b' ? [[1,1],[1,-1],[-1,1],[-1,-1]] : [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
       for (const [dr, dc] of dirs) { let nr = r + dr, nc = c + dc; while (add(nr, nc)) { nr += dr; nc += dc; } }

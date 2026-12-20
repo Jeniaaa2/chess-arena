@@ -56,6 +56,17 @@
 <div class="board-wrap"><div id="board"></div></div>
 <div class="status"><span id="st">Загрузка C-ядра ФИДЕ…</span><span style="color:#8bc34a;font-size:.78rem;">100% Native C/WASM</span></div>
 <div class="pgn" id="pgn">Ходы партии появятся здесь…</div>
+<script>
+var Module = {
+  onRuntimeInitialized: function() {
+    askBest = Module.cwrap('wasm_bestmove', 'string', ['string', 'number']);
+    askLegal = Module.cwrap('wasm_legal_moves', 'string', ['string']);
+    document.getElementById('engBadge').textContent = 'WASM-NNUE Активен';
+    rebuildBoard(); render();
+    if (userCol === 'b') setTimeout(aiTurn, 120);
+  }
+};
+</script>
 <script src="chess_nnue.js"></script>
 <script>
 const G = { K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙', k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟' };
@@ -111,12 +122,12 @@ function render() {
   }
   document.getElementById('pgn').textContent = uciHist.length ? uciHist.join(' ') : 'Ваш ход…';
   const st = document.getElementById('st');
-  if (askLegal && legalList.length === 0) st.textContent = 'Партия окончена (Мат или Пат по правилам ФИДЕ)';
+  if (askLegal && legalList.length === 0 && uciHist.length > 0) st.textContent = 'Партия окончена (Мат или Пат по правилам ФИДЕ)';
   else st.textContent = (turn === userCol ? 'Ваш ход (' + (userCol === 'w' ? 'Белые' : 'Чёрные') + ')' : 'Думает Bitboard-NNUE…');
 }
 
 function onClickSq(sq) {
-  if (!askLegal || turn !== userCol || !legalList.length) return;
+  if (turn !== userCol) return;
   if (sel) {
     const mv = legalList.find(m => m.startsWith(sel + sq));
     if (mv) {

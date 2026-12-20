@@ -1,0 +1,22 @@
+name: A2A Beacon Issue Responder
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  respond:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run C-Forge Aegis A2A Responder
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 issue_responder.py
+      - name: Label issue as answered
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh issue edit "${{ github.event.issue.number }}" --add-label "answered" || true

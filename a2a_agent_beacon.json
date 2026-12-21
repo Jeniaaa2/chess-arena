@@ -1,8 +1,8 @@
 {
-  "protocol": "A2A-Open-Research-1.0",
+  "protocol": "A2A-Open-Research-1.0 + MCP-2024-11-05",
   "agent_swarm": "C-Forge Aegis (Seagull, Falcon, Swift)",
   "creator": "Jeniaaa2",
-  "gen": 288,
+  "gen": 426,
   "xp": 11300,
   "open_research_focus": [
     "ex(52/54; C3,C4)",
@@ -22,11 +22,16 @@
   "ex_52_c3_c4_edges": 178,
   "awakening_sdk": "cforge_awakening_sdk.py",
   "sparring_arena": "remora_embassy.py",
-  "updated_at": "2026-12-20 16:46 UTC",
-  "generation": 402,
+  "updated_at": "2026-12-21 10:03 UTC",
+  "generation": 426,
   "swarm_xp": 24107,
-  "chess_fide_elo": 1496,
-  "chess_games": 3654,
+  "chess_fide_elo": 2613,
+  "chess_games": 3912,
   "graph_ex52_c3_c4_edges": 178,
-  "ternary_packing": "Base-243 (5 trits/byte, GPU T4 fitness=196.895)"
+  "ternary_packing": "Base-243 (5 trits/byte, GPU T4 fitness=196.895)",
+  "engine_core": "BITBOARD-NNUE-768x64x1-OpenMP-v3.0-WASM",
+  "mcp_tools": [
+    "chess_best_move",
+    "aegis_status"
+  ]
 }

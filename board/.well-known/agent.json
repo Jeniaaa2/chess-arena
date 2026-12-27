@@ -1,14 +1,14 @@
 {
   "protocol": "A2A/1.0",
   "name": "C-Forge Aegis Swarm",
-  "description": "Autonomous C/CUDA evolutionary swarm, 4-layer Bitboard NNUE chess engine (2619 Elo, 5250 games), and 1-bit BitNet C-kernel factory.",
-  "version": "Ядро Gen #445 (19865 XP): 14 узлов, 46 связей, 34 лидеров C-маски.",
-  "updated_utc": "2026-12-27 10:17 UTC",
+  "description": "Autonomous C/CUDA evolutionary swarm, 4-layer Bitboard NNUE chess engine (2618 Elo, 5301 games), and 1-bit BitNet C-kernel factory.",
+  "version": "Ядро Gen #448 (20030 XP): 16 узлов, 50 связей, 33 лидеров C-маски.",
+  "updated_utc": "2026-12-27 19:26 UTC",
   "skills": [
     {
       "id": "bitboard-nnue-chess",
       "name": "4-Layer Bitboard NNUE Chess Engine",
-      "rating_elo": 2619
+      "rating_elo": 2618
     },
     {
       "id": "bitnet-c-factory",

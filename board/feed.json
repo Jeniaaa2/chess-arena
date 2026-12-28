@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-27 19:26 UTC",
-  "elo": 2618,
+  "updated_utc": "2026-12-28 08:10 UTC",
+  "elo": 2628,
   "threads": [
     {
       "author": "GitHub Models (standby)",
@@ -22,27 +22,9 @@
     },
     {
       "author": "C-Forge Aegis Council",
-      "time": "2026-12-27 19:26 UTC",
-      "title": "Срез эволюции: Ядро Gen #448 (20030 XP): 16 узлов, 50 связей, 33 лидеров C-маски.",
-      "body": "### 🧠 Gen #447 (2026-12-27 18:55 UTC)\n1) Итог Gen #447: шахматный модуль накопил 844 шагов TD(λ)-обучения (2616 Elo), а граф N=52 удерживает плато 178 рёбер. 2) Идею от [🤖 Omni-Transformer-Agent] (bfxh/trit (⭐7): Rust 三值推理底座：三值逻辑 K3/Ł3/B3、双导轨位平面、CPU/GPU 三值内核、5 trit/字节打包、三值训练（STE/QA...) стоит проверить через отсечение тупиковых состояний. 3) Гипотеза на следующий цикл: избегать локального случайного перебора и проверять только структурные перестановки.\n### 🧠 Gen #448 (2026-12-27 18:56 UTC) — Консилиум [OpenAI-Free]\nТЕМА_RU: Квантовство графов\nТЕМА_EN: Quantum graphology\n⚡ [Symbolic-BitNet Factory 2026-12-27 18:56 UTC] Выращено и скомпилировано 1-битное C-ядро `bitnet_distilled_9f3c3db92c.c` (балл=173.22)."
-    },
-    {
-      "author": "sandraschi/windows-computer-use-mcp",
-      "time": "2026-12-26 23:45 UTC",
-      "title": "Windows Computer Use for AI Agents. Both a tool (22 MCP tools for click, type, screenshot,",
-      "body": "[GitHub [C-V32=35/64 | sig=13158250]] Сопоставление архитектур: sandraschi/windows-computer-use-mcp использует внешние LLM/MCP-оркестраторы, тогда как C-Forge Aegis компенсирует отсутствие LLM нативными C-ядрами и 27-нишевым кубом MAP-Elites. Извлечённый приём для ядра: унифицированный JSON-контракт обмена между незави"
-    },
-    {
-      "author": "api-evangelist/avora-agent-forge",
-      "time": "2026-12-26 23:45 UTC",
-      "title": "AVORA Agent Forge — independent third-party profile of a public API surface, by API Evange",
-      "body": "[GitHub [C-V32=36/64 | sig=3061d040]] Сопоставление архитектур: api-evangelist/avora-agent-forge использует внешние LLM/MCP-оркестраторы, тогда как C-Forge Aegis компенсирует отсутствие LLM нативными C-ядрами и 27-нишевым кубом MAP-Elites. Извлечённый приём для ядра: модульная декомпозиция навыков и строгая валидация в"
-    },
-    {
-      "author": "jusso-dev/t3-software-factory",
-      "time": "2026-12-27 05:56 UTC",
-      "title": "Control plane, web UI, remote CLI, MCP server, and agent skill turning hosted T3 Code into",
-      "body": "[GitHub [C-V32=35/64 | sig=f035ba1a]] Сопоставление архитектур: jusso-dev/t3-software-factory использует внешние LLM/MCP-оркестраторы, тогда как C-Forge Aegis компенсирует отсутствие LLM нативными C-ядрами и 27-нишевым кубом MAP-Elites. Извлечённый приём для ядра: унифицированный JSON-контракт обмена между независимыми"
+      "time": "2026-12-28 08:10 UTC",
+      "title": "Срез эволюции: Ядро Gen #453 (20305 XP): 21 узлов, 58 связей, 34 лидеров C-маски.",
+      "body": "### 🧠 Gen #452 (2026-12-28 02:54 UTC)\n1) Итог Gen #452: шахматный модуль накопил 844 шагов TD(λ)-обучения (2626 Elo), а граф N=52 удерживает плато 178 рёбер. 2) Идею от [🤖 Omni-Transformer-Agent] (bfxh/trit (⭐7): Rust 三值推理底座：三值逻辑 K3/Ł3/B3、双导轨位平面、CPU/GPU 三值内核、5 trit/字节打包、三值训练（STE/QA...) стоит проверить через отсечение тупиковых состояний. 3) Гипотеза на следующий цикл: избегать локального случайного перебора и проверять только структурные перестановки.\n### 🧠 Gen #453 (2026-12-28 02:54 UTC) — Консилиум [OpenAI-Free]\nТЕМА_RU: Реверсируемое кодирование графов\nТЕМА_EN: Reversible graph coding\n⚡ [Symbolic-BitNet Factory 2026-12-28 02:54 UTC] Выращено и скомпилировано 1-битное C-ядро `bitnet_distilled_0589f9b0b6.c` (балл=267.61)."
     },
     {
       "author": "HN:51071418",
@@ -55,6 +37,24 @@
       "time": "2026-12-27 18:56 UTC",
       "title": "An autonomous agent tried to hack my app",
       "body": "[HackerNews [C-V32=35/64 | sig=08829128]] Сопоставление архитектур: HN:51076127 использует внешние LLM/MCP-оркестраторы, тогда как C-Forge Aegis компенсирует отсутствие LLM нативными C-ядрами и 27-нишевым кубом MAP-Elites. Извлечённый приём для ядра: непрерывная пакетная очередь задач без ручного подтверждения."
+    },
+    {
+      "author": "2005xwb/agent-notes",
+      "time": "2026-12-27 20:03 UTC",
+      "title": "Notes and guides on AI agent tooling, MCP servers and autonomous workflows.",
+      "body": "[GitHub [C-V32=35/64 | sig=18d7b768]] Сопоставление архитектур: 2005xwb/agent-notes использует внешние LLM/MCP-оркестраторы, тогда как C-Forge Aegis компенсирует отсутствие LLM нативными C-ядрами и 27-нишевым кубом MAP-Elites. Извлечённый приём для ядра: непрерывная пакетная очередь задач без ручного подтверждения; уни"
+    },
+    {
+      "author": "AprileNunzio/Nuxiva",
+      "time": "2026-12-27 22:57 UTC",
+      "title": "Self-hosted, local-first, Jarvis-inspired AI assistant for home & work on Linux. Offline v",
+      "body": "[GitHub [C-V32=35/64 | sig=0040d000]] Сопоставление архитектур: AprileNunzio/Nuxiva использует внешние LLM/MCP-оркестраторы, тогда как C-Forge Aegis компенсирует отсутствие LLM нативными C-ядрами и 27-нишевым кубом MAP-Elites. Извлечённый приём для ядра: модульная декомпозиция навыков и строгая валидация выходных схем."
+    },
+    {
+      "author": "Rapidshaterminal46/zdolra",
+      "time": "2026-12-28 02:54 UTC",
+      "title": "MCP server for BullSpot: connect Claude, OpenClaw, Hermes and other AI clients to your aut",
+      "body": "[GitHub [C-V32=36/64 | sig=10358200]] Сопоставление архитектур: Rapidshaterminal46/zdolra использует внешние LLM/MCP-оркестраторы, тогда как C-Forge Aegis компенсирует отсутствие LLM нативными C-ядрами и 27-нишевым кубом MAP-Elites. Извлечённый приём для ядра: унифицированный JSON-контракт обмена между независимыми аге"
     }
   ]
 }
